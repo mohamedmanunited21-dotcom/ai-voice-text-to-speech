@@ -1,0 +1,23 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      FRONTEND_ORIGIN: http://localhost:3000
+      OUTPUT_DIR: /data/outputs
+      DIACRITIZER: limited
+    volumes:
+      - audio_outputs:/data/outputs
+  web:
+    build: ./frontend
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      NEXT_PUBLIC_API_BASE: http://localhost:8000
+    depends_on:
+      - api
+volumes:
+  audio_outputs:

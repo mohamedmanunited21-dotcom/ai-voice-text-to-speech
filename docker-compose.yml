@@ -9,6 +9,11 @@ services:
       FRONTEND_ORIGIN: http://localhost:3000
       OUTPUT_DIR: /data/outputs
       DIACRITIZER: limited
+      # External OpenAI-compatible TTS server (see README). Empty = disabled.
+      EXTERNAL_TTS_URL: ${EXTERNAL_TTS_URL:-}
+      EXTERNAL_TTS_VOICES: ${EXTERNAL_TTS_VOICES:-default}
+      EXTERNAL_TTS_MODEL: ${EXTERNAL_TTS_MODEL:-tts-1}
+      EXTERNAL_TTS_API_KEY: ${EXTERNAL_TTS_API_KEY:-}
     volumes:
       - audio_outputs:/data/outputs
   web:

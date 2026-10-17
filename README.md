@@ -91,6 +91,23 @@ CATT may require model downloads according to its README: https://github.com/abj
 
 The third-party `edge-tts` Python package can be installed explicitly (`pip install edge-tts`), and enabled by `ENABLE_EDGE_TTS=1`. It uses an online consumer voice service, can break without notice, and does **not** provide a commercial TTS service agreement. Use an officially licensed provider for a commercial public site. Do not confuse the unrelated edge-tts.com website with Microsoft's official paid Azure Speech terms.
 
+## External TTS server (OpenAI-compatible)
+
+Any server that implements `POST {EXTERNAL_TTS_URL}/v1/audio/speech` with the OpenAI request shape (`model`, `input`, `voice`, `response_format`, `speed`) can be used as a voice, so a better neural engine can be swapped in without changing this app.
+
+```bash
+export EXTERNAL_TTS_URL=http://127.0.0.1:3900     # empty = disabled
+export EXTERNAL_TTS_VOICES=voice1,voice2          # one entry per voice shown in the UI
+export EXTERNAL_TTS_MODEL=tts-1                   # optional
+export EXTERNAL_TTS_API_KEY=...                   # optional bearer token
+```
+
+- Voices appear as `external:<name>`. The server is not contacted until you generate audio.
+- Arabic diacritics are removed from the text sent to the server (neural models usually read unvocalized text more naturally). Set `EXTERNAL_TTS_KEEP_HARAKAT=1` to send them.
+- Errors from the server (HTTP errors, non-audio replies, unreachable host) are shown as readable job failures.
+- From Docker, use `http://host.docker.internal:PORT` for a server running on your PC.
+- Tested only against a local fake server that follows this request shape. It has **not** been tested against VoiceStudio or any real product: check that the engine you choose accepts this request and speaks Arabic well, and respect its license and terms. If you point the app at a third-party cloud service, your text is sent to it.
+
 ## Rendering behavior
 
 Each punctuation-delimited sentence or clause (when punctuation is followed by whitespace) and each paragraph is rendered individually, concatenated with the chosen silence length, then music is automatically ducked beneath narration using FFmpeg `sidechaincompress`. Effects repeat as a low-level ambience over the whole recording; event-level placement/multitrack editing is a later milestone.

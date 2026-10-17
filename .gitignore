@@ -9,4 +9,3 @@ venv/
 outputs/
 *.mp3
 .DS_Store
-backend/assets/*.wav

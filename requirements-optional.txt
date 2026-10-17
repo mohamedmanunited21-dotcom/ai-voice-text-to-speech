@@ -1,0 +1,4 @@
+# Optional: only install for the corresponding configured adapter
+# edge-tts>=7.0 # online prototype service; verify terms before use
+# silma-tts   # heavyweight neural model, external weights and consented reference required
+# catt-tashkeel # optional context-aware tashkeel (downloads model weights)
